@@ -1,471 +1,55 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zen Teh — Performance Marketing Lead</title>
-<meta name="description" content="Zen Teh — Performance Marketing Lead. 12+ years planning, launching and scaling paid campaigns across gaming, SME advertising, travel media, Web3 and consumer tech in APAC.">
-<meta property="og:title" content="Zen Teh — Performance Marketing Lead">
-<meta property="og:description" content="Plan · Launch · Optimize · Analyze. Meta & Google Ads, 12+ years across APAC.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B7BFF'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EZT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0B0F19; --surface:#111726; --surface-2:#161E30; --line:#232C42;
-  --text:#E8EBF2; --muted:#A3ABBD; --accent:#5B7BFF; --accent-2:#A9B8FF;
-  --display:'Space Grotesk',Inter,system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent-2);text-decoration:none}
-a:hover{color:#fff}
-img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-0.02em;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-.eyebrow{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2)}
-section{padding:96px 0;border-top:1px solid var(--line)}
-.section-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:720px}
-.section-head h2{font-size:clamp(28px,4vw,40px);line-height:1.15}
-.section-head p{color:var(--muted)}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:rgba(11,15,25,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{font-family:var(--display);font-weight:700;font-size:20px;color:#fff;display:flex;align-items:center;gap:10px}
-.brand img{border-radius:8px}
-.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.nav ul a{color:var(--muted);font-size:14px;font-weight:500}
-.nav ul a:hover{color:#fff}
-@media (max-width:720px){.nav ul{display:none}}
-
-/* hero */
-.hero{padding:88px 0 96px;border-top:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(44px,7vw,80px);line-height:1;color:#fff}
-.hero .role{font-family:var(--display);font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--accent-2);margin-top:18px}
-.hero .lead{font-size:18px;color:var(--muted);margin-top:20px;max-width:560px}
-.steps-inline{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.steps-inline span{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;color:var(--text)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:#7591FF;color:#fff}
-.btn-ghost{border:1px solid var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:var(--accent-2);color:#fff}
-.portrait{position:relative;justify-self:end;width:100%;max-width:360px}
-.portrait img,.mono{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid var(--line)}
-.mono{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:120px;color:#fff;background:radial-gradient(circle at 30% 25%,rgba(91,123,255,.45),transparent 60%),var(--surface)}
-.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--accent);border-radius:24px;z-index:-1}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.portrait{justify-self:start;max-width:260px}}
-
-/* numbers */
-.numbers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.numbers div{background:var(--surface);padding:24px 20px;display:flex;flex-direction:column;gap:4px}
-.numbers strong{font-family:var(--display);font-size:34px;line-height:1.1;color:#fff}
-.numbers span{font-size:14px;color:var(--muted);line-height:1.4}
-@media (max-width:960px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* how */
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.how article{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.how .n{font-family:var(--display);font-weight:700;color:var(--accent-2);font-size:14px}
-.how h3{font-size:22px;color:#fff}
-.how p{color:var(--muted);font-size:15px}
-@media (max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.how{grid-template-columns:1fr}}
-
-/* work */
-.work{display:flex;flex-direction:column;gap:28px}
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;align-items:center}
-.case:nth-child(even) .visual{order:2}
-.visual{aspect-ratio:4/3;border-radius:14px;border:1px solid var(--line);background:
-  radial-gradient(circle at 20% 20%,rgba(91,123,255,.22),transparent 55%),
-  repeating-linear-gradient(135deg,var(--surface-2) 0 14px,#131a2b 14px 28px);
-  display:flex;align-items:flex-end;padding:18px;overflow:hidden}
-.visual span{font-family:var(--display);font-weight:700;font-size:20px;color:#fff;opacity:.85}
-.visual.has-img{padding:0;background:var(--surface-2);aspect-ratio:16/9}
-.visual.has-img img{width:100%;height:100%;object-fit:cover}
-.slider{position:relative;padding:0}
-.slider .track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
-.slider .track::-webkit-scrollbar{display:none}
-.slider .slide{flex:0 0 100%;scroll-snap-align:start}
-.slider .slide img{width:100%;height:100%;object-fit:cover}
-.slider.r43{aspect-ratio:4/3}
-.slider.contain .slide{background:#0E1322}
-.slider.dark .slide{background:#05080D}
-.slider.contain .slide img{object-fit:contain}
-.slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(11,15,25,.7);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.slider .nav:hover{background:rgba(91,123,255,.85)}
-.slider .prev{left:12px}.slider .next{right:12px}
-.slider .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:4px}
-.slider .dot{width:28px;height:28px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.slider .dot::after{content:"";width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.5)}
-.slider .dot.on::after{background:#fff;width:20px}
-.case-body{display:flex;flex-direction:column;gap:14px}
-.case-meta{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:12px;font-weight:600;color:var(--accent-2);border:1px solid #33407A;background:rgba(91,123,255,.08);border-radius:999px;padding:4px 10px}
-.case h3{font-size:clamp(24px,3vw,30px);line-height:1.2;color:#fff}
-.case .sub{color:var(--muted);font-size:15px}
-.case ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.case ul li::marker{color:var(--accent)}
-@media (max-width:860px){.case{grid-template-columns:1fr;padding:22px}.case:nth-child(even) .visual{order:0}}
-
-.case-wide{grid-template-columns:1fr;gap:28px}
-.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.data-panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.data-head{font-family:var(--display);font-size:24px;font-weight:700;color:#fff;line-height:1.2}
-.data-head span{color:#7D97FF}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
-.stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.stats strong{font-family:var(--display);font-size:30px;line-height:1.1;color:#fff}
-.stats span{font-size:13px;color:var(--muted);line-height:1.35}
-.stats .hl{background:linear-gradient(140deg,#2440E6,#17204A);border-color:#3A4DB8}
-.stats .hl span{color:#D6DEFF}
-.data-note{font-size:13px;color:var(--muted)}
-@media (max-width:860px){.data-grid{grid-template-columns:1fr}}
-/* timeline */
-.timeline{display:flex;flex-direction:column}
-.role-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
-.role-row:last-child{border-bottom:0}
-.role-row .when{font-size:14px;color:var(--muted);padding-top:4px}
-.role-row h3{font-size:20px;color:#fff}
-.role-row .org{color:var(--accent-2);font-weight:600;font-size:15px;margin-top:2px}
-.role-row p{color:var(--muted);font-size:15px;margin-top:8px}
-@media (max-width:640px){.role-row{grid-template-columns:1fr;gap:6px}}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.skills .wide{grid-column:1/-1}
-.tool-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
-.tool-label:first-of-type{margin-top:0}
-.skills article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
-.skills h3{font-size:16px;color:#fff;margin-bottom:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:13px;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:5px 10px}
-@media (max-width:860px){.skills{grid-template-columns:1fr}}
-
-/* contact */
-.contact{text-align:left}
-.contact .box{background:linear-gradient(135deg,#17204A,#111726);border:1px solid #2D3A72;border-radius:24px;padding:56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
-.contact h2{font-size:clamp(28px,4vw,44px);color:#fff;max-width:620px}
-.contact p{color:var(--muted);margin-top:12px}
-@media (max-width:640px){.contact .box{padding:32px}}
-footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-</style>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zen Teh | Digital Marketing & E-commerce Growth</title>
+<meta name="description" content="I’m Zen, a digital marketer with 12 years of experience. I run Meta and Google Ads, set up conversion tracking and plan product launches across Asia Pacific.">
+<meta property="og:title" content="Zen Teh | Digital Marketing & E-commerce Growth">
+<meta property="og:description" content="I’m Zen, a digital marketer with 12 years of experience. I run Meta and Google Ads, set up conversion tracking and plan product launches across Asia Pacific.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://zenteh.vercel.app/web2/"><link rel="alternate" hreflang="en" href="https://zenteh.vercel.app/web2/"><link rel="alternate" hreflang="zh-Hans" href="https://zenteh.vercel.app/zh/web2/">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
 </head>
-<body>
-
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">Zen Teh</a>
-    <ul>
-      <li><a href="#how">How I work</a></li>
-      <li><a href="#work">Selected work</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<main id="top">
-  <header class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Portfolio · 2013–2026</p>
-        <h1 style="margin-top:16px">Zen Teh</h1>
-        <p class="role">Performance Marketing Lead</p>
-        <p class="lead">I plan, launch and scale paid campaigns that pay back. 12+ years across gaming, SME advertising, travel media, Web3 and consumer tech, now running Meta and Google Ads in-house for a smart home brand across Hong Kong, Taiwan and Australia/New Zealand.</p>
-        <div class="steps-inline" aria-label="Workflow">
-          <span>Plan</span><span>Launch</span><span>Optimize</span><span>Analyze</span>
-        </div>
-        <div class="ctas">
-          <a class="btn btn-primary" href="mailto:zen418888@gmail.com">Email me</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/zenteh" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost" href="#work">See selected work</a>
-        </div>
-      </div>
-      <div class="portrait">
-        <div class="mono" role="img" aria-label="Zen Teh monogram">ZT</div>
-      </div>
-    </div>
-  </header>
-
-  <section aria-labelledby="numbers-title" style="padding-top:0;border-top:0">
-    <div class="wrap">
-      <h2 id="numbers-title" class="eyebrow" style="margin-bottom:16px">By the numbers</h2>
-      <div class="numbers">
-        <div><strong>12+</strong><span>years in digital marketing</span></div>
-        <div><strong>30+</strong><span>SKUs run in-house, no agency</span></div>
-        <div><strong>5</strong><span>APAC markets: HK, Macau, TW, AU, NZ</span></div>
-        <div><strong>20+</strong><span>SME clients served</span></div>
-        <div><strong>50%+</strong><span>social growth at Abelian</span></div>
-        <div><strong>10+</strong><span>game launches in Malaysia</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How I work</p>
-        <h2>One loop, run every day: plan it, launch it, sharpen it, learn from it.</h2>
-      </div>
-      <div class="how">
-        <article><span class="n">01</span><h3>Plan</h3><p>Audience and market research, budget allocation, and three-phase launch calendars that line up paid, organic, KOL and retail.</p></article>
-        <article><span class="n">02</span><h3>Launch</h3><p>Campaign builds on Meta (Advantage+) and Google (Search, Shopping, PMax), with Pixel and CAPI tracking set up from scratch.</p></article>
-        <article><span class="n">03</span><h3>Optimize</h3><p>Daily bid and budget moves against ROAS targets, with broad targeting driven by creative testing.</p></article>
-        <article><span class="n">04</span><h3>Analyze</h3><p>Daily performance reports, anomaly checks and clear next steps, with AI tools to test faster.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Selected work</p>
-        <h2>Launches, growth engines and the systems behind them.</h2>
-      </div>
-      <div class="work">
-
-        <article class="case">
-          <div class="visual has-img slider r43" aria-roledescription="carousel" aria-label="MOVA campaign visuals for Hong Kong and Australia">
-            <div class="track"><div class="slide"><img src="/img/mova-hk-campaigns.webp" alt="MOVA Hong Kong campaigns: member month, Z70 launch, HKTVmall livestream and Double 11 sale" loading="lazy"></div><div class="slide"><img src="/img/mova-au-black-friday.webp" alt="MOVA Australia Black Friday campaigns with JB Hi-Fi, Harvey Norman, Amazon and Big W" loading="lazy"></div></div>
-            <button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button></div>
-          </div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Consumer tech</span><span class="tag">Meta &amp; Google Ads</span><span class="tag">HK · TW · AU/NZ</span></div>
-            <h3>Launches and sale campaigns for a smart home brand</h3>
-            <p class="sub">MOVA TECH · Digital Marketing Lead · Dec 2025 – Present</p>
-            <ul>
-              <li>Built launch plans for flagship products in three phases: teaser, early-bird pre-order and general sale</li>
-              <li>Lined up paid, organic, KOL and retail on one launch calendar</li>
-              <li>Ran seasonal and platform campaigns: member month, Double 11 and an HKTVmall livestream in Hong Kong; Black Friday with JB Hi-Fi, Harvey Norman, Amazon and Big W in Australia</li>
-              <li>Wrote all Traditional Chinese ad copy in-house for Hong Kong and Taiwan</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="case case-wide">
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Smart home DTC brand</span><span class="tag">Meta &amp; Google Ads</span><span class="tag">Pixel &amp; CAPI</span></div>
-            <h3>An in-house paid media engine, no agency layer</h3>
-            <p class="sub">Smart home DTC products · 30+ SKUs across five markets</p>
-            <ul>
-              <li>Built the Pixel and CAPI event layer from scratch, turning on-site behaviour into custom audiences and purchaser exclusions</li>
-              <li>Rebuilt account structure around broad targeting, with creative as the main signal</li>
-              <li>Ranked creative at asset level and ran daily reporting with anomaly checks to move budget the same day</li>
-            </ul>
-          </div>
-          <div class="data-grid">
-            <div class="data-panel">
-              <p class="eyebrow">Meta Ads · Monthly purchase ROAS</p>
-              <p class="data-head"><span>~5x</span> ROAS, month after month</p>
-              <div class="stats">
-                <div><strong>4.67x</strong><span>Month 1</span></div>
-                <div><strong>4.85x</strong><span>Month 2</span></div>
-                <div><strong>5.03x</strong><span>Month 3</span></div>
-                <div class="hl"><strong>12.7x</strong><span>Top ad by purchases</span></div>
-              </div>
-            </div>
-            <div class="data-panel">
-              <p class="eyebrow">Google Ads · Q3 2025 – Q4 2026</p>
-              <p class="data-head"><span>1M+</span> clicks from 33M impressions</p>
-              <div class="stats">
-                <div><strong>33.2M</strong><span>Impressions</span></div>
-                <div><strong>1.0M</strong><span>Clicks</span></div>
-                <div><strong>3.02%</strong><span>CTR vs 1.79% DTC median*</span></div>
-                <div class="hl"><strong>7.31%</strong><span>Top Performance Max CTR</span></div>
-              </div>
-            </div>
-          </div>
-          <p class="data-note">Spend, revenue and ad names hidden. *DTC e-commerce median CTR for Google Ads, Top Growth Marketing benchmark.</p>
-        </article>
-
-        <article class="case">
-          <div class="visual has-img slider contain" aria-roledescription="carousel" aria-label="Caduceus campaign visuals">
-            <div class="track"><div class="slide"><img src="/img/caduceus-bitkeep-launchpad.webp" alt="BitKeep LaunchPad for CMP closes 1286% oversubscribed" width="1600" height="900" loading="lazy"></div><div class="slide"><img src="/img/caduceus-mexc-listing.webp" alt="Caduceus Protocol CAD/USDT initial listing on MEXC" loading="lazy"></div><div class="slide"><img src="/img/caduceus-bybit-trade-earn.webp" alt="Bybit Spot Trade and Earn CMP/USDT with a 100,000 CMP pool" loading="lazy"></div><div class="slide"><img src="/img/caduceus-cmc-airdrop.webp" alt="Caduceus x CoinMarketCap airdrop event, 62,500 CMP" width="1600" height="900" loading="lazy"></div></div>
-            <button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button><button class="dot" type="button" aria-label="Show image 3"></button><button class="dot" type="button" aria-label="Show image 4"></button></div>
-          </div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Web3 infrastructure</span><span class="tag">Launchpad &amp; IDO</span><span class="tag">BD</span></div>
-            <h3>Caduceus: a launchpad sale 1,286% oversubscribed</h3>
-            <p class="sub">Chain Tech Sdn Bhd · Client project · Jul 2021 – Jan 2023</p>
-            <ul>
-              <li>Led BD and content planning for a modular infrastructure layer for AI, the Metaverse and Web3</li>
-              <li>Took CMP through its IDO on DAOLaunch and the BitKeep LaunchPad, which closed 1,286% oversubscribed</li>
-              <li>Got listed on MEXC and Bybit, plus CoinMarketCap and CoinGecko</li>
-              <li>Ran exchange and partner campaigns: a Bybit Trade &amp; Earn with a 100,000 CMP pool and a 62,500 CMP airdrop with CoinMarketCap</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="visual has-img slider" aria-roledescription="carousel" aria-label="MetaRace campaign visuals">
-            <div class="track"><div class="slide"><img src="/img/metarace-ido-sold-out.webp" alt="MetaRace IDO 100% sold, with Caduceus and CoinSwap" width="1600" height="900" loading="lazy"></div><div class="slide"><img src="/img/metarace-ido-daostarter.webp" alt="MetaRace $META IDO on DAOStarter" width="1600" height="900" loading="lazy"></div><div class="slide"><img src="/img/metarace-hero.webp" alt="MetaRace key visual of a robotic racehorse" width="1600" height="900" loading="lazy"></div></div>
-            <button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button><button class="dot" type="button" aria-label="Show image 3"></button></div>
-          </div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">GameFi</span><span class="tag">Play-to-Earn</span><span class="tag">IDO</span></div>
-            <h3>MetaRace: an IDO that sold out 100%</h3>
-            <p class="sub">Chain Tech Sdn Bhd · Client project · Jan 2022 – Dec 2023</p>
-            <ul>
-              <li>Owned content and social campaign planning for a Play-to-Earn racing game, from go-to-market to launch</li>
-              <li>Ran social media and community engagement across X, Telegram and Discord</li>
-              <li>Planned game version releases with the product team</li>
-              <li>Ran the $META IDO campaign on DAOStarter, which sold out 100%</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="visual has-img slider contain" aria-roledescription="carousel" aria-label="Apes Go Bananas campaign visuals">
-            <div class="track"><div class="slide"><img src="/img/agb-mexc-listing.webp" alt="AGB/USDT listing on MEXC Global, trading from 29 May" loading="lazy"></div><div class="slide"><img src="/img/agb-bitget-listing.webp" alt="Apes Go Bananas listing on Bitget, 6 July 2023" loading="lazy"></div><div class="slide"><img src="/img/agb-kucoin-ama.webp" alt="AMA with Apes Go Bananas on KuCoin Memecoins, 30 June 2023" loading="lazy"></div><div class="slide"><img src="/img/agb-bitget-earn.webp" alt="Bitget AGB earn campaign with up to 200% APR" loading="lazy"></div></div>
-            <button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button><button class="dot" type="button" aria-label="Show image 3"></button><button class="dot" type="button" aria-label="Show image 4"></button></div>
-          </div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Meme coin</span><span class="tag">Exchange listings</span><span class="tag">KOL</span></div>
-            <h3>Apes Go Bananas: from community launch to MEXC and Bitget</h3>
-            <p class="sub">Chain Tech Sdn Bhd · Client project · 2023</p>
-            <ul>
-              <li>Led content, creative and KOL partnerships for a community meme coin built around the BAYC and HAPE NFT communities</li>
-              <li>Supported listings on MEXC Global (May 2023) and Bitget (July 2023)</li>
-              <li>Ran exchange co-marketing, including a Bitget Earn campaign and an AMA with KuCoin Memecoins</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="visual has-img slider" aria-roledescription="carousel" aria-label="LightCycle campaign visuals"><div class="track"><div class="slide"><img src="/img/lightcycle-og-nft.webp" alt="LightCycle OG NFT campaign, January to February 2024" loading="lazy"></div><div class="slide"><img src="/img/lightcycle-deposit2earn-mantle.webp" alt="LightCycle Radiance Miles Deposit2Earn with Mantle" loading="lazy"></div><div class="slide"><img src="/img/lightcycle-gate-wallet.webp" alt="Use Gate Web3 Wallet to join Radiance Miles and win $LCT" loading="lazy"></div><div class="slide"><img src="/img/lightcycle-mantle.webp" alt="LightCycle x Mantle partnership" loading="lazy"></div></div><button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button><button class="dot" type="button" aria-label="Show image 3"></button><button class="dot" type="button" aria-label="Show image 4"></button></div></div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Metaverse &amp; NFT</span><span class="tag">Airdrop</span><span class="tag">Community</span></div>
-            <h3>LightCycle: Radiance Miles airdrop and OG NFT campaigns</h3>
-            <p class="sub">Chain Tech Sdn Bhd · Client project · Jul 2022 – Jul 2024</p>
-            <ul>
-              <li>As marketing team lead, owned content planning, social campaign planning and social media operations</li>
-              <li>Helped launch Radiance Miles, the $LCT airdrop system, with partners including Mantle (Deposit2Earn) and Gate Web3 Wallet</li>
-              <li>Led the OG NFT campaign (Jan – Feb 2024), driving community engagement</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="visual has-img slider" aria-roledescription="carousel" aria-label="Abelian campaign visuals"><div class="track"><div class="slide"><img src="/img/abelian-superex-listing.webp" alt="$ABEL Digital Gold 2.0, now trading on SuperEx" loading="lazy"></div><div class="slide"><img src="/img/abelian-nivex-partnership.webp" alt="Abelian x Nivex strategic partnership" loading="lazy"></div><div class="slide"><img src="/img/abelian-network-upgrade.webp" alt="Abelian completes major network upgrade at block height 464,000" loading="lazy"></div><div class="slide"><img src="/img/abelian-pizza-day.webp" alt="Abelian Happy Bitcoin Pizza Day post" loading="lazy"></div></div><button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button><button class="dot" type="button" aria-label="Show image 3"></button><button class="dot" type="button" aria-label="Show image 4"></button></div></div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Post-quantum Layer 1</span><span class="tag">Community</span></div>
-            <h3>Making post-quantum cryptography easy to follow</h3>
-            <p class="sub">Abelian · Community Lead · Nov 2024 – Dec 2025</p>
-            <ul>
-              <li>Grew the social following by 50%+</li>
-              <li>Planned content across X, Telegram, Discord and LinkedIn for non-technical audiences</li>
-              <li>Ran launch and partner announcements, including the $ABEL "Digital Gold 2.0" listing on SuperEx and a strategic partnership with Nivex</li>
-              <li>Turned protocol milestones, like the major network upgrade at block 464,000, into community content</li>
-              <li>Ran AMAs, educational campaigns and always-on culture posts such as Bitcoin Pizza Day</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="visual has-img slider contain dark" aria-roledescription="carousel" aria-label="Abundance 55 client work"><div class="track"><div class="slide"><img src="/img/abundance-clients.webp" alt="Abundance 55 client logos, including F&amp;B, beauty, wellness and retail brands" loading="lazy"></div><div class="slide"><img src="/img/abundance-ads-1.webp" alt="Meta ad creatives designed for SME clients in beauty, nails, gifts and wellness" loading="lazy"></div><div class="slide"><img src="/img/abundance-ads-2.webp" alt="Meta ad creatives for coffee, food, health and wine clients" loading="lazy"></div><div class="slide"><img src="/img/abundance-xhs.webp" alt="Xiaohongshu store-visit posts for QQ Cut Premium at Mid Valley" loading="lazy"></div></div><button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots"><button class="dot" type="button" aria-label="Show image 1"></button><button class="dot" type="button" aria-label="Show image 2"></button><button class="dot" type="button" aria-label="Show image 3"></button><button class="dot" type="button" aria-label="Show image 4"></button></div></div>
-          <div class="case-body">
-            <div class="case-meta"><span class="tag">Meta Ads</span><span class="tag">Design</span><span class="tag">XHS &amp; TikTok</span></div>
-            <h3>Ads, design and creator campaigns for 20+ SMEs</h3>
-            <p class="sub">Abundance 55 Enterprise · Co-founder · 2020 – 2025</p>
-            <ul>
-              <li>Served 20+ SMEs across F&amp;B, beauty, wellness, health and retail in Malaysia</li>
-              <li>Planned and ran Meta Ads for clients, from strategy and budget to creative and reporting</li>
-              <li>Designed ad creatives in Chinese for each client, from promos and product launches to seasonal gifts</li>
-              <li>Ran Xiaohongshu (XHS) and TikTok creator campaigns, matching bloggers to client brands, such as store-visit posts for QQ Cut Premium at Mid Valley</li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Experience</p>
-        <h2>12+ years, one thread: paid growth.</h2>
-      </div>
-      <div class="timeline">
-        <div class="role-row"><span class="when">Dec 2025 – Present</span><div><h3>Digital Marketing Lead</h3><p class="org">MOVA TECH</p><p>Paid growth in-house for a smart home range across Hong Kong/Macau, Taiwan and Australia/New Zealand.</p></div></div>
-        <div class="role-row"><span class="when">Nov 2024 – Dec 2025</span><div><h3>Community Lead</h3><p class="org">Abelian</p><p>Social, community and ecosystem growth for a post-quantum Layer 1 blockchain.</p></div></div>
-        <div class="role-row"><span class="when">Nov 2020 – Dec 2025</span><div><h3>Co-founder</h3><p class="org">Abundance 55 Enterprise</p><p>Digital marketing side business: Meta Ads, design and creator campaigns for 20+ SMEs.</p></div></div>
-        <div class="role-row"><span class="when">Feb 2020 – Nov 2024</span><div><h3>Marketing Manager</h3><p class="org">Chain Tech Sdn Bhd</p><p>Marketing and BD for Web3 clients including Caduceus, MetaRace, LightCycle and AGB.</p></div></div>
-        <div class="role-row"><span class="when">Dec 2018 – Jan 2020</span><div><h3>Marketing Manager</h3><p class="org">Anovia Bridal</p><p>Local and overseas pre-wedding shoot packages with hotel partners, promoted to couples in China.</p></div></div>
-        <div class="role-row"><span class="when">Feb 2016 – Nov 2018</span><div><h3>Digital Media Manager</h3><p class="org">Trip4Asia</p><p>Built the media team from scratch; published 5 travel magazine editions with 10,000+ copies sold.</p></div></div>
-        <div class="role-row"><span class="when">Jan 2015 – Jan 2016</span><div><h3>Game Product Manager</h3><p class="org">Game Pro International</p><p>Brought Taiwanese web games to Malaysia; managed 4+ titles from version planning to launch.</p></div></div>
-        <div class="role-row"><span class="when">Jan 2013 – Dec 2014</span><div><h3>Game Operations Assistant</h3><p class="org">Gameview</p><p>Where my paid ads career started: Facebook ads and social media for 10+ game launches.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Skills &amp; tools</p>
-        <h2>What I bring to the team.</h2>
-      </div>
-      <div class="skills">
-        <article class="wide"><h3>Marketing &amp; ads skills</h3><div class="chips"><span>Performance marketing</span><span>Media buying</span><span>Meta Ads · Advantage+</span><span>Google Ads · Search, Shopping, PMax</span><span>YouTube &amp; Demand Gen</span><span>Pixel &amp; CAPI tracking</span><span>Campaign &amp; launch planning</span><span>Budget &amp; bid strategy</span><span>Creative testing</span><span>Performance reporting &amp; analysis</span><span>Copywriting · Traditional Chinese &amp; English</span><span>KOL &amp; influencer marketing</span><span>Xiaohongshu &amp; TikTok marketing</span><span>Community growth</span><span>Web3 go-to-market</span><span>Partnerships &amp; BD</span></div></article>
-        <article><h3>Tools</h3>
-          <p class="tool-label">AI</p><div class="chips"><span>Claude</span><span>ChatGPT</span></div>
-          <p class="tool-label">Design &amp; video</p><div class="chips"><span>Canva</span><span>Adobe Express</span><span>CapCut</span></div>
-          <p class="tool-label">Ad platforms</p><div class="chips"><span>Meta Ads Manager</span><span>Meta Business Manager</span><span>Google Ads</span></div>
-        </article>
-        <article><h3>Languages</h3><div class="chips"><span>English</span><span>Mandarin</span><span>Cantonese</span></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="box">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <p style="margin-top:12px">Thank you for taking the time to look through my work. If you think I could be a good fit, I'd be glad to hear from you.</p>
-        </div>
-        <div class="ctas" style="margin-top:0">
-          <a class="btn btn-primary" href="mailto:zen418888@gmail.com">zen418888@gmail.com</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/zenteh" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<body id="top"><a class="skip" href="#work">Skip to work</a>
+<header><nav aria-label="Main">
+<a class="mark" href="index.html"><span class="logo">ZT</span>Zen Teh</a>
+<div class="links" id="links"><a href="#work" aria-current="page">Marketing work</a><a href="web3/index.html">Web3 projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<div class="actions"><a class="lang" href="zh/web2/index.html" lang="zh-Hans">中文</a>
+<button aria-expanded="false" aria-controls="links" id="menu">Menu ☰</button></div>
+</nav></header>
+<main>
+<div class="hero"><div class="intro">
+<div class="availability"><span class="dot"></span>Kuala Lumpur · Open to remote and hybrid roles</div>
+<h1>Paid media &<br><em>e-commerce.</em></h1>
+<p>I’m Zen, a digital marketer with 12 years of experience. I run Meta and Google Ads, set up conversion tracking and plan product launches across Asia Pacific.</p>
+<div class="tags"><a class="primary" href="#work">View my work　↓</a><a href="cv/Zen-Teh-Web2-EN.pdf" download>Download CV　↓</a></div>
+</div><div class="graph"><div class="label">Australia　/　Smart home</div>
+          <h2>Average return on ad spend</h2>
+          <div class="num"><em>2.0×</em><i>→</i>5.0×</div>
+          <div class="bars" aria-hidden="true"><div></div><div></div></div>
+          <p>I took over the account from an agency, set up tracking and reviewed daily campaign results to guide budget decisions.</p></div></div>
+<section id="work"><div class="head"><h2>Selected work</h2><a href="web3/index.html">Web3 projects <span aria-hidden="true" class="arrow">&#8599;</span></a></div>
+<details id="commerce">
+          <summary><span class="label">01　E-commerce</span><span class="title">Managing campaigns for 70+ smart home SKUs across Asia Pacific</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>At Space Walker PLT Ltd, I ran campaigns across Hong Kong and Macau, Taiwan, Australia and New Zealand. I coordinated paid media, creators and retailers from teaser to preorder to launch. In Australia, average ROAS rose from 2.0× to 5.0× and monthly sales grew 7.1× in nine months. In Taiwan, one launch attracted over 3,000 leads and recorded 10.22× ROAS in its first week.</p><div class="gallery"></div></div>
+        </details><details id="messenger">
+          <summary><span class="label">02　Messenger ads</span><span class="title">2,956 conversations at an average cost of RM 2.90</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>I planned budgets and designed Chinese-language ads for small businesses in food, beauty, wellness and retail. Across 14 distinct campaigns, the ads generated 430,010 impressions. The busiest campaign started 473 conversations at RM 2.68 each. I counted each campaign once across overlapping reports and weighted costs by conversation volume.</p><div class="gallery"><button class="thumb" type="button"><img loading="lazy" src="img/results/meta-000.png" alt="Messenger report 1"><small>Messenger report 1 <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/results/meta-002.png" alt="Messenger report 2"><small>Messenger report 2 <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/results/meta-001.png" alt="Messenger report 3"><small>Messenger report 3 <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/abundance-ads-1.webp" alt="Local business ads"><small>Local business ads <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/abundance-ads-2.webp" alt="Food and retail ads"><small>Food and retail ads <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/abundance-clients.webp" alt="Client brands"><small>Client brands <span aria-hidden="true" class="arrow">&#8599;</span></small></button></div></div>
+        </details><details id="google">
+          <summary><span class="label">03　Google Ads</span><span class="title">Cost per conversion fell 49.5% from September to November 2026</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>I worked across Performance Max, Search and YouTube. Monthly conversions grew from approximately 6,690 to 15,100 as the conversion rate rose from 1.27% to 2.60%. These are account totals across tracked actions. The reports do not isolate purchases or individual channels.</p><div class="gallery"><button class="thumb" type="button"><img loading="lazy" src="img/results/sep.webp" alt="Google Ads · September 2026"><small>Google Ads · September 2026 <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/results/oct.webp" alt="Google Ads · October 2026"><small>Google Ads · October 2026 <span aria-hidden="true" class="arrow">&#8599;</span></small></button><button class="thumb" type="button"><img loading="lazy" src="img/results/nov.webp" alt="Google Ads · November 2026"><small>Google Ads · November 2026 <span aria-hidden="true" class="arrow">&#8599;</span></small></button></div></div>
+        </details><details id="meta">
+          <summary><span class="label">04　Meta Ads</span><span class="title">492 attributed purchases across 12 product campaigns</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>I used Meta Pixel and Conversions API to track purchases, compared creative performance and adjusted spend. The campaign with the most purchases recorded 222 at 11.64× ROAS. The highest ROAS was 12.18× on eight purchases.</p><div class="gallery"><button class="thumb" type="button"><img loading="lazy" src="img/results/meta-003.png" alt="Meta purchase results"><small>Meta purchase results <span aria-hidden="true" class="arrow">&#8599;</span></small></button></div></div>
+        </details><details id="creators">
+          <summary><span class="label">05　Social media</span><span class="title">Local store visits with Xiaohongshu and TikTok creators</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>For Abundance 55 clients, I matched local creators to each brand and coordinated store visits. One example was QQ Cut Premium at Mid Valley, where creators shared their salon experience with potential customers.</p><div class="gallery"><button class="thumb" type="button"><img loading="lazy" src="img/abundance-xhs.webp" alt="Store visit posts"><small>Store visit posts <span aria-hidden="true" class="arrow">&#8599;</span></small></button></div></div>
+        </details></section>
+<section id="experience"><div class="head"><h2>Experience</h2></div><div class="role"><time>2025.12 – 2026.12</time><div><h3>Space Walker PLT Ltd · Digital Marketing Lead</h3><p>Led a four-person team and planned monthly ad budgets. Coordinated KOL campaigns, wrote Traditional Chinese ad copy and helped plan and run monthly promotions on the e-commerce site. Reported results to senior management.</p></div></div><div class="role"><time>2025.09 – 2025.11</time><div><h3>UWANT · Digital Marketing Specialist</h3><p>Managed Meta and Google Ads in Hong Kong and Macau. Adjusted budgets and creative to cut advertising costs by 40%.</p></div></div><div class="role"><time>2020 – 2025</time><div><h3>Abundance 55 Enterprise · Co-founder</h3><p>Managed Messenger ads, landing pages and creator campaigns for more than 20 small businesses.</p></div></div><div class="role"><time>2018 – 2020</time><div><h3>Anovia Bridal · Marketing Manager</h3><p>Helped build a sales website and marketed wedding photography packages with hotel partners.</p></div></div><div class="role"><time>2016 – 2018</time><div><h3>Trip4Asia · Digital Media Manager</h3><p>Built a travel media team, managed social channels and tracked campaigns in Google Analytics. Edited five magazine issues that sold over 10,000 copies in total.</p></div></div><div class="role"><time>2015 – 2016</time><div><h3>Game Pro International · Game Product Manager</h3><p>Coordinated promotions and in-game announcements for four web games in Malaysia.</p></div></div><div class="role"><time>2013 – 2014</time><div><h3>Gameview · Game Operations Assistant</h3><p>Ran Facebook ads and social campaigns for more than 10 game launches.</p></div></div></section>
+<section class="skills"><h2>Skills & tools</h2><p>Meta Ads · Google Ads (Search, PMax, Shopping, YouTube) · TikTok Ads · Shopee Ads · GA4 · Search Console · Meta Pixel · Conversions API · KOL marketing<br>ChatGPT · Claude · Gemini · Codex · Canva · CapCut<br>English · Mandarin · Cantonese</p></section>
+<footer id="contact"><h2>Get in touch</h2><div class="tags"><a class="primary" href="mailto:zen418888@gmail.com">zen418888@gmail.com</a><a href="https://www.linkedin.com/in/zenteh">LinkedIn <span aria-hidden="true" class="arrow">&#8599;</span></a></div></footer>
 </main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Zen Teh</span><span>Kuala Lumpur, Malaysia</span></div>
-</footer>
-
-<script>
-document.querySelectorAll('.slider').forEach(function(sl){
-  var t=sl.querySelector('.track'),d=sl.querySelectorAll('.dot'),n=d.length;
-  function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
-  function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth})}
-  function mark(){var i=idx();d.forEach(function(x,j){x.classList.toggle('on',j===i);x.setAttribute('aria-current',j===i?'true':'false')})}
-  sl.querySelector('.prev').addEventListener('click',function(){go(idx()-1)});
-  sl.querySelector('.next').addEventListener('click',function(){go(idx()+1)});
-  d.forEach(function(x,j){x.addEventListener('click',function(){go(j)})});
-  t.addEventListener('scroll',function(){window.requestAnimationFrame(mark)});mark();
-});
-</script>
-</body>
-</html>
+<dialog aria-label="Campaign gallery"><div class="controls"><span id="caption"></span><button id="close">Close ×</button></div>
+<img id="photo" alt=""><div class="controls"><button id="prev">← Previous</button><span id="counter" aria-live="polite"></span><button id="next">Next →</button></div></dialog>
+</body></html>

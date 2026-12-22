@@ -1,0 +1,53 @@
+@page{size:A4;margin:14mm 16mm}
+body{background:white;color:#122644;font:10.2pt/1.35 Arial,"Noto Sans CJK SC",sans-serif}
+:root,body{color-scheme:light}
+main{width:100%;max-width:none}
+p,.body p,.role p,.skills p{font-size:10pt;line-height:1.4;color:#24374b}
+nav,.links,header,.hero,.intro,.head,.role,footer,footer .tags{display:block;position:static;height:auto;width:100%;background:white}
+header{border-top:4px solid #3654c1;border-bottom:none;padding-top:8px}
+.mark{font-size:26pt;color:#0e2346}
+.actions,.links,.logo,.intro .tags,.graph,.gallery,.plus,.head a,footer h2,.dot,.skip{display:none}
+nav{width:100%}.hero,footer,.skills,.body,.head,.role,summary{padding:0;margin:0;border:none}
+.availability{font-size:10pt;color:#253f65}
+h1{margin:4px 0 7px;font-size:17pt;letter-spacing:0;color:#254da2}
+h1 br{display:none}h1 em:before{content:' '}h1 em{color:inherit}
+.intro p{font-size:10.5pt;max-width:none;line-height:1.35}
+h2{font-size:12pt;padding-bottom:3px;margin:13px 0 6px;color:#254da2;border-bottom:1px solid #adbdd1}
+#experience{margin-top:0}.role{margin-top:7px}.role time{float:right;color:#365275;font-size:9pt}
+h3,.role h3{font-size:10.6pt;font-family:Arial,sans-serif;letter-spacing:0}
+.role p{margin:2px 0 0}
+details{border:0;margin:6px 0}summary{display:block}
+.label{display:inline;color:#254da2;font-size:10pt;text-transform:none;letter-spacing:0;margin-right:10px}
+.title{font-size:10.3pt;letter-spacing:0}
+.skills p{margin-top:2px;line-height:1.5}
+footer{margin-top:8px}footer .tags{margin:0}
+footer .tags a{margin-right:12px;background:none;border:none;color:#254da2;padding:0;font-size:10pt}
+details[open] .title{color:#132644}
+html,body{background:#fff}
+footer .tags .primary{background:none}
+#menu{display:none}
+.role time{font-weight:500}
+body.web2 .role{margin-top:11px}
+body.web2 .role p,body.web2 p{font-size:10.5pt;line-height:1.47}
+body.web2 #work{break-before:page;border-top:4px solid #3654c1}
+body.web2 #work h2{font-size:17pt;margin:12px 0}
+body.web2 #work details{margin:12px 0 0}
+body.web2 #work .body p{font-size:9.5pt;line-height:1.35;margin:4px 0}
+body.web2 #work .title{font-size:11pt}
+body.web2 #work .gallery{display:flex;align-items:center;justify-content:center;gap:1.5%;margin-top:8px}
+body.web2 #work img{width:32%;max-height:182px;object-fit:contain}
+body.web2 #work #meta img{width:81%;max-height:262px}
+body.web2 #work #google{margin-top:18px}
+body.web2 #work #meta{margin-top:18px}
+body.web3 .body p,body.web3 .role p{font-size:10.4pt;line-height:1.43}
+body.web3 details{margin:10px 0}
+body.web3 #experience{margin-top:8px}
+body.web3 .role{margin-top:8px}
+@page{background:white}
+body.web2 .role{margin-top:13px}
+body.web2 .role p{margin-top:5px}
+body.web2 #work .body p{font-size:10pt}
+body.web2 #work #meta img{max-height:291px}
+body.web3 .role{margin-top:11px}
+body.web3 .role p{margin-top:3px}
+h2{margin:17px 0 8px}
