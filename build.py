@@ -98,16 +98,53 @@ def page(web3, zh, home=False):
     }
     for order,i in enumerate((0,2,1),1):
         labels[f'results/meta-{i:03}.png']=t('Messenger report','私信广告报表')+f' {order}'
+    # Keep each site's work visible even when scripting is unavailable.
+    projects=[
+        ('holdrs','Holdrs','holdrs.xyz',t('Web3 launchpad','Web3 发行平台'),
+         t('I built a launchpad for Robinhood Chain. Visitors can browse tokens and use the points calculator to see how the amount and holding period affect their score.',
+           '我为 Robinhood Chain 生态搭建了代币发行平台。访客可以浏览代币，调整金额和持有天数，查看预计积分的变化。')),
+        ('infinitymystic','Infinity Mystic','infinitymystic.myshopify.com',t('Shopify store','Shopify 电商'),
+         t('I built a Chinese-language Shopify store for Thai pendants and amulets. Shoppers can browse collections, compare prices in MYR and ask questions via WhatsApp.',
+           '我用 Shopify 搭建了中文电商网站，展示泰国水龙珠和佛牌。顾客可以按系列浏览商品、查看马币价格，也可以通过 WhatsApp 咨询。'))
+    ]
+    if not web3:
+        projects.reverse()
+    cards=[]
+    for key,brand,domain,category,copy in projects:
+        desktop = t('Desktop','电脑版')
+        phone = t('Mobile','手机版')
+        cards.append(f"""<article class="project" id="{key}">
+          <button type="button" class="screen" aria-label="{t('Enlarge preview of','放大预览')} {brand}">
+            <img src="{root}img/sites/{key}.png" width="1360" height="860" alt="{brand} · {desktop}">
+            <img src="{root}img/sites/{key}m.png" width="390" height="844" alt="{brand} · {phone}" hidden>
+            <span class="enlarge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+          <div class="project-copy"><div class="label">{category}</div>
+          <h3><a href="https://{domain}/" rel="noopener noreferrer" target="_blank">{brand} <span aria-hidden="true" class="arrow">&#8599;</span></a></h3>
+          <p>{copy}</p>
+          <a class="visit" href="https://{domain}/" rel="noopener noreferrer" target="_blank">{t('Visit website','访问网站')} <span aria-hidden="true" class="arrow">&#8599;</span></a></div>
+        </article>""")
+    groups = [
+        ('community',t('Community','社群运营'),{'mova','abelian','qday','klk','lightcycle','metarace','bitcherry'}),
+        ('partners',t('Partnerships','生态合作'),{'mova','qday','klk','lightcycle','abelian','agb'}),
+        ('launches',t('Launches','发行活动'),{'caduceus','metarace','agb','lightcycle'})
+    ] if web3 else [
+        ('ads',t('Paid media','广告投放'),{'messenger','google','meta'}),
+        ('commerce',t('E-commerce','电商营销'),{'commerce','meta'}),
+        ('social',t('Social media','社交媒体'),{'creators','messenger'})
+    ]
+    filters=''.join(f'<button type="button" data-filter="{code}" aria-pressed="{str(code=="all").lower()}">{caption}</button>' for code,caption,_ in [('all',t('All','全部'),None),*groups])
     tiles=[]
     for j,(id,category,name,story,images) in enumerate(cases,1):
         gallery=''
         for k,img in enumerate(images,1):
             alt=labels.get(img,category+' · '+t('Campaign visual','活动素材')+' '+str(k))
             gallery+=f'<button class="thumb" type="button"><img loading="lazy" src="{root}img/{img}" alt="{alt}"><small>{alt} <span aria-hidden="true" class="arrow">&#8599;</span></small></button>'
-        tiles.append(f"""<details id="{id}">
-          <summary><span class="label">{j:02}　{category}</span><span class="title">{name}</span><span class="plus" aria-hidden="true"></span></summary>
+        categories=' '.join(code for code,_,members in groups if id in members)
+        tiles.append(f"""<article class="case" id="{id}" data-groups="{categories}">
+          <div class="case-head"><span class="label">{j:02}　{category}</span><h3 class="title">{name}</h3></div>
           <div class="body"><p>{story}</p><div class="gallery">{gallery}</div></div>
-        </details>""")
+        </article>""")
     experience=[
       ('2025.12 – 2026.12','Space Walker PLT Ltd',t('Digital Marketing Lead','数字营销负责人'),t('Led a four-person team and planned monthly ad budgets. Coordinated KOL campaigns, wrote Traditional Chinese ad copy and helped plan and run monthly promotions on the e-commerce site. Reported results to senior management.','带领四人团队，规划月度广告预算，协调 KOL 合作，撰写繁体中文广告文案，参与电商网站每月促销活动的策划与执行，并向管理层汇报成效。')),
       ('2025.09 – 2025.11','UWANT',t('Digital Marketing Specialist','数字营销专员'),t('Managed Meta and Google Ads in Hong Kong and Macau. Adjusted budgets and creative to cut advertising costs by 40%.','负责港澳市场的 Meta 和 Google 广告投放，优化预算和素材，广告成本降低 40%。')),
@@ -125,10 +162,11 @@ def page(web3, zh, home=False):
     roles=''.join(f'<div class="role"><time>{date}</time><div><h3>{org} · {position}</h3><p>{desc}</p></div></div>' for date,org,position,desc in experience)
     skills=t('Community management · X · Telegram · Discord · Partnerships · AMAs · Launchpad campaigns · Bilingual copywriting','社区运营 · X · Telegram · Discord · 生态合作 · AMA · Launchpad 活动 · 双语文案') if web3 else t('Meta Ads · Google Ads (Search, PMax, Shopping, YouTube) · TikTok Ads · Shopee Ads · GA4 · Search Console · Meta Pixel · Conversions API · KOL marketing','Meta Ads · Google Ads（搜索、PMax、购物、YouTube）· TikTok Ads · Shopee Ads · GA4 · Search Console · Meta Pixel · Conversions API · 达人营销')
     skills+='<br>ChatGPT · Claude · Gemini · Codex · Canva · CapCut<br>'+t('English · Mandarin · Cantonese','英语 · 普通话 · 粤语')
+    skills+='<br><a class="coding" href="#websites">Vibe Coding · Shopify · '+t('AI-assisted web development','AI 辅助网站开发')+'</a>'
     other=t('Marketing work','数字营销') if web3 else t('Web3 projects','Web3 项目')
     active=t('Web3 projects','Web3 项目') if web3 else t('Marketing work','数字营销')
     cross=link(not web3,zh)
-    links=f'<a href="#work" aria-current="page">{active}</a><a href="{cross}">{other}</a><a href="#experience">{t("Experience","工作经历")}</a><a href="#contact">{t("Contact","联系我")}</a>'
+    links=f'<a href="#work" aria-current="page">{active}</a><a href="{cross}">{other}</a><a href="#websites">{t("Websites","网站作品")}</a><a href="#experience">{t("Experience","工作经历")}</a><a href="#contact">{t("Contact","联系我")}</a>'
     description=escape(bio,quote=True)
     tags=''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}/{route(web3,z)}">' for code,z in [('en',False),('zh-Hans',True)])
     content=f"""<!doctype html>
@@ -148,22 +186,35 @@ def page(web3, zh, home=False):
 <header><nav aria-label="{t('Main','主菜单')}">
 <a class="mark" href="{root}{'zh/web2/' if zh else ''}index.html"><span class="logo">ZT</span>Zen Teh</a>
 <div class="links" id="links">{links}</div>
-<div class="actions"><a class="lang" href="{link(web3,not zh)}" lang="{t('zh-Hans','en')}">{t('中文','English')}</a>
+<div class="actions"><a class="mobile-cross" href="{cross}">{'Web2' if web3 else 'Web3'}</a><a class="lang" href="{link(web3,not zh)}" lang="{t('zh-Hans','en')}">{t('中文','English')}</a>
 <button aria-expanded="false" aria-controls="links" id="menu">{t('Menu','菜单')} ☰</button></div>
-</nav></header>
+</nav><div class="reading" aria-hidden="true"></div></header>
 <main>
 <div class="hero"><div class="intro">
 <div class="availability"><span class="dot"></span>{t('Kuala Lumpur · Open to remote and hybrid roles','吉隆坡 · 接受远程与混合办公')}</div>
 <h1>{heading}</h1>
 <p>{bio}</p>
-<div class="tags"><a class="primary" href="#work">{t('View my work','查看案例')}　↓</a><a href="{root}cv/{cv}" download>{t('Download CV','下载简历')}　↓</a></div>
+<div class="tags"><a class="primary" href="#websites">{t('View my work','查看作品')}　↓</a><a href="{root}cv/{cv}" download>{t('Download CV','下载简历')}　↓</a></div>
 </div><div class="graph">{highlight}</div></div>
+<section id="websites">
+  <div class="head"><div><div class="label code-label"><span aria-hidden="true">&lt;/&gt;</span> Vibe Coding</div>
+    <h2>{t('Websites I built','我搭建的网站')}</h2></div>
+    <div class="switch" role="group" aria-label="{t('Preview size','切换预览尺寸')}" hidden>
+      <button type="button" aria-pressed="true" data-device="desktop"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>{desktop}</button>
+      <button type="button" aria-pressed="false" data-device="mobile"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg>{phone}</button>
+    </div>
+  </div>
+  <p class="build-note">{t('I use AI-assisted coding to build websites, from a Shopify storefront to an interactive Web3 launchpad.', '我用 Vibe Coding（AI 辅助开发）搭建网站，作品包括 Shopify 电商店铺和 Web3 代币发行平台。')}</p>
+  <div class="projects">{''.join(cards)}</div>
+</section>
 <section id="work"><div class="head"><h2>{t('Selected work','精选案例')}</h2><a href="{cross}">{other} <span aria-hidden="true" class="arrow">&#8599;</span></a></div>
+<div class="filters" role="group" aria-label="{t('Filter work','筛选案例')}" hidden>{filters}<span class="count" aria-live="polite"></span></div>
 {''.join(tiles)}</section>
 <section id="experience"><div class="head"><h2>{t('Experience','工作经历')}</h2></div>{roles}</section>
 <section class="skills"><h2>{t('Skills & tools','技能与工具')}</h2><p>{skills}</p></section>
 <footer id="contact"><h2>{t('Get in touch','联系我')}</h2><div class="tags"><a class="primary" href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn <span aria-hidden="true" class="arrow">&#8599;</span></a></div></footer>
 </main>
+<a id="to-top" href="#top" aria-label="{t('Back to top','回到顶部')}" hidden>↑</a>
 <dialog aria-label="{t('Campaign gallery','案例图片')}"><div class="controls"><span id="caption"></span><button id="close">{t('Close','关闭')} ×</button></div>
 <img id="photo" alt=""><div class="controls"><button id="prev">← {t('Previous','上一张')}</button><span id="counter" aria-live="polite"></span><button id="next">{t('Next','下一张')} →</button></div></dialog>
 </body></html>"""

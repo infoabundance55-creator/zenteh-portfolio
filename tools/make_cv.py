@@ -29,7 +29,7 @@ def render(page, origin, route):
         a.textContent='zenteh.vercel.app/'+route;
         f.querySelector('.tags').append(a);
         const work=document.querySelector('#work');
-        document.querySelectorAll('details').forEach(el=>el.open=true);
+        document.querySelectorAll('#websites,.coding,.filters,.reading,#to-top').forEach(el=>el.remove());
         if(web2){
             work.before(document.querySelector('#experience'));
             work.before(document.querySelector('.skills'));
@@ -59,6 +59,7 @@ if __name__ == '__main__':
         Thread(target=server.serve_forever,daemon=True).start()
         browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
         page=browser.new_page()
+        page.route("**/main.js", lambda route: route.fulfill(body="", content_type="text/javascript"))
         for route in ['web2','web3','zh/web2','zh/web3']:
             render(page, 'http://127.0.0.1:'+str(server.server_port), route)
         browser.close()
