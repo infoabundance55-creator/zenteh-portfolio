@@ -175,3 +175,5 @@ body:has(dialog[open]){overflow:hidden}
  .mark{font-size:16px;gap:6px}
  .logo{padding:6px;font-size:14px}
 }
+.case[data-groups~="meta-ads"] .label{letter-spacing:.025em;text-transform:none}
+@media(min-width:901px){.case[data-groups~="meta-ads"] .case-head .label{width:204px;letter-spacing:0}}

@@ -50,7 +50,7 @@ def page(web3, zh, home=False):
         case('commerce',t('E-commerce','电商营销'),
             t('Managing campaigns for 70+ smart home SKUs across Asia Pacific','在亚太市场为 70 多个智能家居 SKU 策划推广'),
             t('At Space Walker PLT Ltd, I ran campaigns across Hong Kong and Macau, Taiwan, Australia and New Zealand. I coordinated paid media, creators and retailers from teaser to preorder to launch. In Australia, average ROAS rose from 2.0× to 5.0× and monthly sales grew 7.1× in nine months. In Taiwan, one launch attracted over 3,000 leads and recorded 10.22× ROAS in its first week.', '在 Space Walker PLT Ltd，我负责港澳、台湾、澳洲和新西兰市场的广告投放。从预热、预购到开售，我协调付费广告、达人合作及零售推广。澳洲市场平均 ROAS 从 2.0 倍升至 5.0 倍，月销售额在九个月内达到原来的 7.1 倍。台湾一场新品活动收集了超过 3,000 条潜在客户线索，开售首周 ROAS 达 10.22 倍。'))
-        case('messenger',t('Messenger ads','私信广告'),
+        case('messenger',t('Meta Ads · Messenger','Meta 广告 · Messenger 私信'),
             t('2,956 conversations at an average cost of RM 2.90','2,956 次私信对话，平均每次成本 RM 2.90'),
             t('I planned budgets and designed Chinese-language ads for small businesses in food, beauty, wellness and retail. Across 14 distinct campaigns, the ads generated 430,010 impressions. The busiest campaign started 473 conversations at RM 2.68 each. I counted each campaign once across overlapping reports and weighted costs by conversation volume.', '我为餐饮、美容、健康和零售行业的中小企业制定预算、设计中文广告。14 个广告系列共获得 430,010 次展示，对话量最高的系列以每次 RM 2.68 的成本带来 473 次对话。统计时已去除截图中的重复记录，平均成本按对话次数加权。'),
             'results/meta-000.png results/meta-002.png results/meta-001.png abundance-ads-1.webp abundance-ads-2.webp abundance-clients.webp')
@@ -58,7 +58,7 @@ def page(web3, zh, home=False):
             t('Cost per conversion fell 49.5% from September to November 2026','2026 年 9 月至 11 月，单次转化成本降低 49.5%'),
             t('I worked across Performance Max, Search and YouTube. Monthly conversions grew from approximately 6,690 to 15,100 as the conversion rate rose from 1.27% to 2.60%. These are account totals across tracked actions. The reports do not isolate purchases or individual channels.', '我负责 PMax、搜索及 YouTube 广告。账户月转化量从约 6,690 次增至 15,100 次，转化率从 1.27% 提升到 2.60%。数据包含账户追踪的各类转化操作，未按购买或单一渠道拆分。'),
             'results/sep.webp results/oct.webp results/nov.webp')
-        case('meta',t('Meta Ads','Meta 广告'),
+        case('meta',t('Meta Ads · Purchases','Meta 广告 · 购买转化'),
             t('492 attributed purchases across 12 product campaigns','12 个产品广告系列带来 492 次归因购买'),
             t('I used Meta Pixel and Conversions API to track purchases, compared creative performance and adjusted spend. The campaign with the most purchases recorded 222 at 11.64× ROAS. The highest ROAS was 12.18× on eight purchases.', '我使用 Meta Pixel 和 Conversions API 跟踪购买，比较广告素材表现并调整预算。购买量最高的系列带来 222 次购买，ROAS 达 11.64 倍。回报率最高的系列带来 8 次购买，ROAS 为 12.18 倍。'),
             'results/meta-003.png')
@@ -97,7 +97,7 @@ def page(web3, zh, home=False):
         'abundance-xhs.webp':t('Store visit posts','探店内容')
     }
     for order,i in enumerate((0,2,1),1):
-        labels[f'results/meta-{i:03}.png']=t('Messenger report','私信广告报表')+f' {order}'
+        labels[f'results/meta-{i:03}.png']=t('Meta Ads · Messenger','Meta 广告 · Messenger 私信')+f' {order}'
     # Keep each site's work visible even when scripting is unavailable.
     projects=[
         ('holdrs','Holdrs','holdrs.xyz',t('Web3 launchpad','Web3 发行平台'),
@@ -130,6 +130,7 @@ def page(web3, zh, home=False):
         ('launches',t('Launches','发行活动'),{'caduceus','metarace','agb','lightcycle'})
     ] if web3 else [
         ('ads',t('Paid media','广告投放'),{'messenger','google','meta'}),
+        ('meta-ads',t('Meta Ads','Meta 广告'),{'messenger','meta'}),
         ('commerce',t('E-commerce','电商营销'),{'commerce','meta'}),
         ('social',t('Social media','社交媒体'),{'creators','messenger'})
     ]
