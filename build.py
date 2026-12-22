@@ -166,9 +166,12 @@ def page(web3, zh, home=False):
     skills+='<br><a class="coding" href="#websites">Vibe Coding · Shopify · '+t('AI-assisted web development','AI 辅助网站开发')+'</a>'
     web3_label=t('Web3 Experience','Web3 经历')
     experience_label=web3_label if web3 else t('Work Experience','工作经历')
-    other=t('Digital Marketing','数字营销') if web3 else web3_label
+    other=t('Back to Web2','返回 Web2') if web3 else web3_label
+    back_icon='<span aria-hidden="true">← </span>' if web3 else ''
+    cross_label=back_icon+other
+    work_link=cross_label if web3 else other+' <span aria-hidden="true" class="arrow">&#8599;</span>'
     cross=link(not web3,zh)
-    links=f'<a href="#experience" aria-current="page">{experience_label}</a><a href="{cross}">{other}</a><a href="#websites">{t("Websites","网站作品")}</a><a href="#work">{t("Selected work","精选案例")}</a><a href="#contact">{t("Contact","联系我")}</a>'
+    links=f'<a href="#experience" aria-current="page">{experience_label}</a><a href="{cross}" class="portfolio-link">{cross_label}</a><a href="#websites">{t("Websites","网站作品")}</a><a href="#work">{t("Selected work","精选案例")}</a><a href="#contact">{t("Contact","联系我")}</a>'
     description=escape(bio,quote=True)
     tags=''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}/{route(web3,z)}">' for code,z in [('en',False),('zh-Hans',True)])
     content=f"""<!doctype html>
@@ -188,7 +191,7 @@ def page(web3, zh, home=False):
 <header><nav aria-label="{t('Main','主菜单')}">
 <a class="mark" href="{root}{'zh/web2/' if zh else ''}index.html"><span class="logo">ZT</span>Zen Teh</a>
 <div class="links" id="links">{links}</div>
-<div class="actions"><a class="mobile-cross" href="{cross}">{'Web2' if web3 else 'Web3'}</a><a class="lang" href="{link(web3,not zh)}" lang="{t('zh-Hans','en')}">{t('中文','English')}</a>
+<div class="actions"><a class="mobile-cross" href="{cross}" aria-label="{other}">{back_icon}{'Web2' if web3 else 'Web3'}</a><a class="lang" href="{link(web3,not zh)}" lang="{t('zh-Hans','en')}">{t('中文','English')}</a>
 <button aria-expanded="false" aria-controls="links" id="menu">{t('Menu','菜单')} ☰</button></div>
 </nav><div class="reading" aria-hidden="true"></div></header>
 <main>
@@ -210,7 +213,7 @@ def page(web3, zh, home=False):
   <p class="build-note">{t('I use AI-assisted coding to build websites, from a Shopify storefront to an interactive Web3 launchpad.', '我用 Vibe Coding（AI 辅助开发）搭建网站，作品包括 Shopify 电商店铺和 Web3 代币发行平台。')}</p>
   <div class="projects">{''.join(cards)}</div>
 </section>
-<section id="work"><div class="head"><h2>{t('Selected work','精选案例')}</h2><a href="{cross}">{other} <span aria-hidden="true" class="arrow">&#8599;</span></a></div>
+<section id="work"><div class="head"><h2>{t('Selected work','精选案例')}</h2><a href="{cross}">{work_link}</a></div>
 <div class="filters" role="group" aria-label="{t('Filter work','筛选案例')}" hidden>{filters}<span class="count" aria-live="polite"></span></div>
 {''.join(tiles)}</section>
 <section class="skills"><h2>{t('Skills & tools','技能与工具')}</h2><p>{skills}</p></section>
