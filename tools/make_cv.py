@@ -31,7 +31,6 @@ def render(page, origin, route):
         const work=document.querySelector('#work');
         document.querySelectorAll('#websites,.coding,.filters,.reading,#to-top').forEach(el=>el.remove());
         if(web2){
-            work.before(document.querySelector('#experience'));
             work.before(document.querySelector('.skills'));
             document.querySelector('.role div').append(document.querySelector('#commerce p'));
             document.querySelector('#commerce').remove();
@@ -39,7 +38,6 @@ def render(page, origin, route):
             work.querySelector('h2').textContent=route.startsWith('zh')?'广告成效  /  Zen Teh':'Campaign results  /  Zen Teh';
             work.append(document.querySelector('#meta'),document.querySelector('#google'));
         } else {
-            work.before(document.querySelector('#experience'));
             for (const id of ['klk','agb','bitcherry','qday']) document.getElementById(id).remove();
         }
         work.querySelectorAll(".label").forEach((label,i)=>{label.textContent=String(i+1).padStart(2,"0")+label.textContent.slice(2)});

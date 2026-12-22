@@ -27,7 +27,7 @@ def page(web3, zh, home=False):
     if web3:
         heading = t('Web3 growth<br><em>& community.</em>', 'Web3 增长<br><em>与社区运营</em>')
         title = t('Web3 Marketing & Community', 'Web3 营销与社区运营')
-        bio = t('I’m Zen. I write in English and Chinese, build communities and work with ecosystem partners. Over five years, I’ve helped nine Web3 projects introduce their products to users.', '我是 Zen。过去五年，我参与了九个 Web3 项目，负责中英文内容、社群运营和生态合作，帮助用户了解产品并参与社区。')
+        bio = t('I’m Zen. I write in English and Chinese, build communities and work with ecosystem partners. Over five years, I’ve worked with nine teams to introduce Web3 products to users.', '我是 Zen。我有五年 Web3 营销经历，曾为九个项目负责中英文内容、社群运营与生态合作，帮助用户了解产品并参与社区。')
         highlight = f"""<div class="label">MOVA Chain Labs　/　RWA</div>
           <h2>{t('Building a community on X','从零搭建 X 社区')}</h2>
           <div class="num">64K+ <small>{t('followers','关注者')}</small></div>
@@ -164,10 +164,11 @@ def page(web3, zh, home=False):
     skills=t('Community management · X · Telegram · Discord · Partnerships · AMAs · Launchpad campaigns · Bilingual copywriting','社区运营 · X · Telegram · Discord · 生态合作 · AMA · Launchpad 活动 · 双语文案') if web3 else t('Meta Ads · Google Ads (Search, PMax, Shopping, YouTube) · TikTok Ads · Shopee Ads · GA4 · Search Console · Meta Pixel · Conversions API · KOL marketing','Meta Ads · Google Ads（搜索、PMax、购物、YouTube）· TikTok Ads · Shopee Ads · GA4 · Search Console · Meta Pixel · Conversions API · 达人营销')
     skills+='<br>ChatGPT · Claude · Gemini · Codex · Canva · CapCut<br>'+t('English · Mandarin · Cantonese','英语 · 普通话 · 粤语')
     skills+='<br><a class="coding" href="#websites">Vibe Coding · Shopify · '+t('AI-assisted web development','AI 辅助网站开发')+'</a>'
-    other=t('Marketing work','数字营销') if web3 else t('Web3 projects','Web3 项目')
-    active=t('Web3 projects','Web3 项目') if web3 else t('Marketing work','数字营销')
+    web3_label=t('Web3 Experience','Web3 经历')
+    experience_label=web3_label if web3 else t('Work Experience','工作经历')
+    other=t('Digital Marketing','数字营销') if web3 else web3_label
     cross=link(not web3,zh)
-    links=f'<a href="#work" aria-current="page">{active}</a><a href="{cross}">{other}</a><a href="#websites">{t("Websites","网站作品")}</a><a href="#experience">{t("Experience","工作经历")}</a><a href="#contact">{t("Contact","联系我")}</a>'
+    links=f'<a href="#experience" aria-current="page">{experience_label}</a><a href="{cross}">{other}</a><a href="#websites">{t("Websites","网站作品")}</a><a href="#work">{t("Selected work","精选案例")}</a><a href="#contact">{t("Contact","联系我")}</a>'
     description=escape(bio,quote=True)
     tags=''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}/{route(web3,z)}">' for code,z in [('en',False),('zh-Hans',True)])
     content=f"""<!doctype html>
@@ -183,7 +184,7 @@ def page(web3, zh, home=False):
 <link rel="stylesheet" href="{root}style.css">
 <script defer src="{root}main.js"></script>
 </head>
-<body id="top"><a class="skip" href="#work">{t('Skip to work','查看案例')}</a>
+<body id="top"><a class="skip" href="#experience">{t('Skip to experience','跳至工作经历')}</a>
 <header><nav aria-label="{t('Main','主菜单')}">
 <a class="mark" href="{root}{'zh/web2/' if zh else ''}index.html"><span class="logo">ZT</span>Zen Teh</a>
 <div class="links" id="links">{links}</div>
@@ -192,11 +193,12 @@ def page(web3, zh, home=False):
 </nav><div class="reading" aria-hidden="true"></div></header>
 <main>
 <div class="hero"><div class="intro">
-<div class="availability"><span class="dot"></span>{t('Kuala Lumpur · Open to remote and hybrid roles','吉隆坡 · 接受远程与混合办公')}</div>
+<div class="availability">{t('Kuala Lumpur','吉隆坡')}</div>
 <h1>{heading}</h1>
 <p>{bio}</p>
-<div class="tags"><a class="primary" href="#websites">{t('View my work','查看作品')}　↓</a><a href="{root}cv/{cv}" download>{t('Download CV','下载简历')}　↓</a></div>
+<div class="tags"><a class="primary" href="#experience">{t('View experience','查看经历')}　↓</a><a href="{root}cv/{cv}" download>{t('Download CV','下载简历')}　↓</a></div>
 </div><div class="graph">{highlight}</div></div>
+<section id="experience"><div class="head"><h2>{experience_label}</h2></div>{roles}</section>
 <section id="websites">
   <div class="head"><div><div class="label code-label"><span aria-hidden="true">&lt;/&gt;</span> Vibe Coding</div>
     <h2>{t('Websites I built','我搭建的网站')}</h2></div>
@@ -211,7 +213,6 @@ def page(web3, zh, home=False):
 <section id="work"><div class="head"><h2>{t('Selected work','精选案例')}</h2><a href="{cross}">{other} <span aria-hidden="true" class="arrow">&#8599;</span></a></div>
 <div class="filters" role="group" aria-label="{t('Filter work','筛选案例')}" hidden>{filters}<span class="count" aria-live="polite"></span></div>
 {''.join(tiles)}</section>
-<section id="experience"><div class="head"><h2>{t('Experience','工作经历')}</h2></div>{roles}</section>
 <section class="skills"><h2>{t('Skills & tools','技能与工具')}</h2><p>{skills}</p></section>
 <footer id="contact"><h2>{t('Get in touch','联系我')}</h2><div class="tags"><a class="primary" href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn <span aria-hidden="true" class="arrow">&#8599;</span></a></div></footer>
 </main>
