@@ -220,9 +220,9 @@ def page(web3, zh, home=False):
 <section class="skills" id="certifications">
 <h2>{t('Certifications','专业认证')}</h2>
 <div class="credentials">
-<a href="https://app-na2.hubspot.com/academy/achievements/n98qxc2x/en/1/abundance55-na/aeo-fundamentals" target="_blank" rel="noopener noreferrer"><small>HubSpot Academy</small>AEO Fundamentals<span>{t('View credential','查看证书')} ↗</span></a>
-<a href="https://ahrefs.com/academy/aeo-course/exam" target="_blank" rel="noopener noreferrer"><small>Ahrefs Academy</small>Answer Engine Optimization (AEO)<span>{t('View exam','查看考试')} ↗</span></a>
-<a href="https://academy.claude.com/verify/4a387346e68c31e703cd398db9743e75" target="_blank" rel="noopener noreferrer"><small>Claude Academy</small>Claude 101<span>{t('View badge','查看徽章')} ↗</span></a>
+<a href="https://app-na2.hubspot.com/academy/achievements/n98qxc2x/en/1/abundance55-na/aeo-fundamentals" target="_blank" rel="noopener noreferrer"><img src="{root}img/hubspot-aeo.webp" alt="" width="64" height="64"><small>HubSpot Academy</small>AEO Fundamentals<span>{t('View credential','查看证书')} <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M2 2H10V10"/></svg></span></a>
+<a href="https://ahrefs.com/academy/aeo-course/exam" target="_blank" rel="noopener noreferrer"><img src="{root}img/ahrefs-aeo.svg" alt="" width="64" height="64"><small>Ahrefs Academy</small>Answer Engine Optimization (AEO)<span>{t('View exam','查看考试')} <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M2 2H10V10"/></svg></span></a>
+<a href="https://academy.claude.com/verify/4a387346e68c31e703cd398db9743e75" target="_blank" rel="noopener noreferrer"><img src="{root}img/claude-101.svg" alt="" width="64" height="64"><small>Claude Academy</small>Claude 101<span>{t('View badge','查看徽章')} <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M2 2H10V10"/></svg></span></a>
 </div>
 </section>
 <footer id="contact"><h2>{t('Get in touch','联系我')}</h2><div class="tags"><a class="primary" href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn <span aria-hidden="true" class="arrow">&#8599;</span></a></div></footer>
