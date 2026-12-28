@@ -221,6 +221,7 @@ def page(web3, zh, home=False):
 <h2>{t('Certifications','专业认证')}</h2>
 <div class="credentials">
 <a href="https://app-na2.hubspot.com/academy/achievements/n98qxc2x/en/1/abundance55-na/aeo-fundamentals" target="_blank" rel="noopener noreferrer"><small>HubSpot Academy</small>AEO Fundamentals<span>{t('View credential','查看证书')} ↗</span></a>
+<a href="https://ahrefs.com/academy/aeo-course/exam" target="_blank" rel="noopener noreferrer"><small>Ahrefs Academy</small>Answer Engine Optimization (AEO)<span>{t('View exam','查看考试')} ↗</span></a>
 <a href="https://academy.claude.com/verify/4a387346e68c31e703cd398db9743e75" target="_blank" rel="noopener noreferrer"><small>Claude Academy</small>Claude 101<span>{t('View badge','查看徽章')} ↗</span></a>
 </div>
 </section>
