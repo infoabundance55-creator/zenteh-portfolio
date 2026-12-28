@@ -217,6 +217,13 @@ def page(web3, zh, home=False):
 <div class="filters" role="group" aria-label="{t('Filter work','筛选案例')}" hidden>{filters}<span class="count" aria-live="polite"></span></div>
 {''.join(tiles)}</section>
 <section class="skills"><h2>{t('Skills & tools','技能与工具')}</h2><p>{skills}</p></section>
+<section class="skills" id="certifications">
+<h2>{t('Certifications','专业认证')}</h2>
+<div class="credentials">
+<a href="https://app-na2.hubspot.com/academy/achievements/n98qxc2x/en/1/abundance55-na/aeo-fundamentals" target="_blank" rel="noopener noreferrer"><small>HubSpot Academy</small>AEO Fundamentals<span>{t('View credential','查看证书')} ↗</span></a>
+<a href="https://academy.claude.com/verify/4a387346e68c31e703cd398db9743e75" target="_blank" rel="noopener noreferrer"><small>Claude Academy</small>Claude 101<span>{t('View badge','查看徽章')} ↗</span></a>
+</div>
+</section>
 <footer id="contact"><h2>{t('Get in touch','联系我')}</h2><div class="tags"><a class="primary" href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn <span aria-hidden="true" class="arrow">&#8599;</span></a></div></footer>
 </main>
 <a id="to-top" href="#top" aria-label="{t('Back to top','回到顶部')}" hidden>↑</a>

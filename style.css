@@ -177,3 +177,9 @@ body:has(dialog[open]){overflow:hidden}
 .case[data-groups~="meta-ads"] .label{letter-spacing:.025em;text-transform:none}
 @media(min-width:901px){.case[data-groups~="meta-ads"] .case-head .label{width:204px;letter-spacing:0}}
 .links .portfolio-link,.mobile-cross{color:var(--accent);font-weight:600;white-space:nowrap}
+
+.credentials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.credentials a{display:grid;grid-template-rows:auto 1fr auto;gap:6px;padding:20px;border:1px solid var(--rule);border-radius:12px;font-size:18px;font-weight:600}
+.credentials small{color:var(--text);font-size:14px;font-weight:400}
+.credentials span{margin-top:10px;color:var(--accent);font-size:14px}
+.credentials a:hover{border-color:var(--accent)}
